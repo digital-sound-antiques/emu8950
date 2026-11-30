@@ -914,7 +914,13 @@ static void update_output(OPL *opl) {
     }
   } else {
     if (!(opl->mask & OPL_MASK_BD)) {
-      out[9] = _RO(calc_fm(opl, 6));
+      if (opl->ch_alg[6]) {
+        /* CON=1: BD is the carrier alone. The modulator keeps running but is not mixed in. */
+        calc_slot_mod(opl, 6);
+        out[9] = _RO(calc_slot_car(opl, 6, 0));
+      } else {
+        out[9] = _RO(calc_fm(opl, 6));
+      }
     }
   }
   update_noise(opl, 14);
