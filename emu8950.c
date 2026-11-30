@@ -1,5 +1,5 @@
 /**
- * emu8950 v1.2.4
+ * emu8950 v1.2.5
  * https://github.com/digital-sound-antiques/emu8950
  * Copyright (C) 2001-2026 Mitsutaka Okazaki
  */
